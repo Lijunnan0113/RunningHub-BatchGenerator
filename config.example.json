@@ -1,0 +1,44 @@
+{
+  "api_key": "",
+  "webapp_id": "",
+  "base_url": "https://www.runninghub.cn",
+
+  "// 日志配置": "说明: 日志级别 (INFO/DEBUG), 输出文件名",
+  "logging": {
+    "level": "INFO",
+    "file": "run.log"
+  },
+
+  "// 节点映射": "手动指定各功能对应的节点 ID。如果是空的则通过关键词自动匹配。",
+  "node_mapping": {
+    "scene_node_id": "",
+    "white_bg_node_ids": [],
+    "prompt_node_id": ""
+  },
+
+  "// 自动发现关键词": "当手动指定 ID 为空时，系统会搜索包含这些文字的任务节点",
+  "node_discovery": {
+    "scene_keyword": "场景",
+    "white_bg_keyword": "白底",
+    "prompt_keyword": "提示词"
+  },
+
+  "prompt_text": "白底图是同一款鞋的不同视角，保持场景图其他元素不变，将白底图的鞋替换掉场景图中的跑鞋，保持画面整体的光线和空间的一致性，保持白底图鞋的细节不变，保持替换后的鞋和原来的鞋摆放角度一致",
+
+  "dirs": {
+    "scene": "场景图",
+    "output": "最终成品"
+  },
+
+  "// 并发与运行控制": "控制处理速度、重试上限与扫描频率",
+  "concurrency": {
+    "instance_type": "lite",
+    "generate_count": 2,
+    "max_concurrent_tasks": 2,
+    "max_retries": 3,
+    "poll_interval_seconds": 10,
+    "max_wait_seconds": 600,
+    "watch_interval_seconds": 60,
+    "max_folder_failures": 5
+  }
+}
