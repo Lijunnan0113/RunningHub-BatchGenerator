@@ -27,24 +27,31 @@ else:
     import termios
     import tty
 
-    _fd = sys.stdin.fileno()
+    _fd: int | None = None
     _old_settings: list | None = None
+
+    def _get_fd() -> int:
+        global _fd
+        if _fd is None:
+            _fd = sys.stdin.fileno()
+        return _fd
 
     def _ensure_raw() -> None:
         global _old_settings
         if _old_settings is None:
             try:
-                _old_settings = termios.tcgetattr(_fd)
-                tty.setraw(_fd)
-            except termios.error:
+                fd = _get_fd()
+                _old_settings = termios.tcgetattr(fd)
+                tty.setraw(fd)
+            except (termios.error, OSError):
                 _old_settings = None
 
     def _restore() -> None:
         global _old_settings
         if _old_settings is not None:
             try:
-                termios.tcsetattr(_fd, termios.TCSADRAIN, _old_settings)
-            except termios.error:
+                termios.tcsetattr(_get_fd(), termios.TCSADRAIN, _old_settings)
+            except (termios.error, OSError):
                 pass
             _old_settings = None
 
@@ -52,7 +59,7 @@ else:
         """读取单个按键，无回显 (Unix raw 模式)。"""
         try:
             _ensure_raw()
-            ch = os.read(_fd, 1)
+            ch = os.read(_get_fd(), 1)
             return ch
         except (OSError, EOFError):
             return b""
